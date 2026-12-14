@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Django and local databases
+*.log
+db.sqlite3
+*.sqlite3
+data_store/
+*.runtime
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Local tools, IDE state, and generated artifacts
+/.local-tools/
+tools/manim_venv/
+.idea/
+.vscode/
+*.iml
+*.tmp
+*.bak

@@ -1,0 +1,333 @@
+/* ============================================================
+   智构知演 全局主题 —— 现代 AI 产品风（简洁 · 卡片化 · 强对比）
+   设计系统：
+   - 角色主题色：教师=靛蓝 Indigo，学生=青碧 Teal，管理员=琥珀 Amber
+     通过 [data-role] 切换 --zg-primary 等变量，全站自适应。
+   - 中性色阶 slate，圆角统一 16px，柔和分层阴影（非重描边）。
+   - 留白与模块化信息层级优先，杜绝大段文字堆砌。
+   - 可读性下限：正文≥15px、辅助文字≥13px。
+   ============================================================ */
+:root {
+  --zg-indigo: #4f46e5;   --zg-indigo-2: #6366f1;
+  --zg-teal:   #0d9488;   --zg-teal-2:   #14b8a6;
+  --zg-amber:  #b45309;   --zg-amber-2:  #f59e0b;
+
+  --zg-primary: var(--zg-indigo);
+  --zg-primary-2: var(--zg-indigo-2);
+  --zg-primary-soft: #eef0ff;
+  /* 兼容别名：旧页面引用的 --zg-primary-light 跟随角色主题次色 */
+  --zg-primary-light: var(--zg-primary-2);
+  --zg-bg: #f6f7fb;
+  --zg-card: #ffffff;
+  --zg-text: #0f172a;
+  --zg-text-sub: #64748b;
+  --zg-border: #eceef4;
+  --zg-border-strong: #dde2ec;
+  --zg-radius: 16px;
+  --zg-radius-sm: 10px;
+  --zg-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.06);
+  --zg-shadow-hover: 0 6px 16px rgba(16,24,40,.08), 0 18px 44px rgba(79,70,229,.14);
+  /* 动效：统一缓动与时长（克制的弹性感，不做夸张回弹） */
+  --zg-ease: cubic-bezier(.22,.61,.36,1);
+  --zg-ease-out: cubic-bezier(.16,1,.3,1);
+  --zg-dur: .22s;
+  /* 图表配色：由角色主题派生，ECharts 统一读取（见 utils/theme.js） */
+  --zg-chart-1: #6366f1;
+  --zg-chart-2: #22d3ee;
+  --zg-chart-soft: #e0e7ff;
+  --el-color-primary: var(--zg-primary);
+}
+
+/* 角色主题：MainLayout 在根节点写 data-role 即全局生效 */
+[data-role="student"] {
+  --zg-primary: var(--zg-teal);
+  --zg-primary-2: var(--zg-teal-2);
+  --zg-primary-soft: #e6faf7;
+  --zg-chart-1: #14b8a6;
+  --zg-chart-2: #38bdf8;
+  --zg-chart-soft: #ccfbf1;
+  --el-color-primary: var(--zg-teal);
+}
+[data-role="admin"] {
+  --zg-primary: var(--zg-amber);
+  --zg-primary-2: var(--zg-amber-2);
+  --zg-primary-soft: #fdf4e7;
+  --zg-chart-1: #f59e0b;
+  --zg-chart-2: #fb923c;
+  --zg-chart-soft: #fef3c7;
+  --el-color-primary: var(--zg-amber);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--zg-bg);
+  color: var(--zg-text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Element 排版：内容阅读区保持清晰，工作台/表格区收敛字号提升密度 ---------- */
+.el-button { font-size: 14.5px; border-radius: 10px; padding: 8px 16px; display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color var(--zg-dur) var(--zg-ease), border-color var(--zg-dur) var(--zg-ease), color var(--zg-dur) var(--zg-ease); }
+.el-button--small { font-size: 13.5px; height: 32px; padding: 5px 12px; }
+.el-button--large { font-size: 16px; border-radius: 12px; padding: 11px 20px; }
+/* 文字按钮不再全站强描边：仅保留紧凑内边距和悬停软底，表格操作列不再拥挤 */
+.el-button.is-text, .el-button.is-link {
+  padding: 3px 7px; border: none; background: transparent;
+  transition: background-color .16s var(--zg-ease), color .16s var(--zg-ease);
+}
+.el-button.is-text:hover, .el-button.is-link:hover { background: var(--zg-primary-soft); }
+/* 次级胶囊按钮：只在明确需要"按钮感"的工具栏使用 */
+.el-button.zg-btn-subtle {
+  border: 1px solid var(--zg-border); background: var(--zg-card); border-radius: 999px;
+  padding: 4px 13px; font-size: 13px; color: var(--zg-text-sub); height: 30px;
+}
+.el-button.zg-btn-subtle:hover { color: var(--zg-primary); border-color: var(--zg-primary-2); background: var(--zg-primary-soft); }
+.el-table { font-size: 14.5px; }
+.el-table .cell { line-height: 1.55; overflow-wrap: anywhere; word-break: break-word; }
+.el-table .el-button.is-text { padding: 2px 5px; }
+.el-tag {
+  font-size: 13px; height: auto; min-height: 26px; padding: 3px 12px; border-radius: 8px;
+  line-height: 1.35; display: inline-flex; align-items: center; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere;
+  transition: background-color .16s var(--zg-ease), border-color .16s var(--zg-ease);
+}
+.el-tag--small { font-size: 12.5px; min-height: 22px; padding: 1px 9px; line-height: 1.3; border-radius: 999px; }
+.el-input__inner, .el-textarea__inner { font-size: 15px; }
+.el-select__placeholder, .el-input__placeholder { font-size: 13.5px; color: #9aa6bd; }
+.el-form-item__label { font-size: 14.5px; color: #3d4c66; }
+.el-radio-button__inner { font-size: 13.5px; }
+.el-checkbox__label { font-size: 14.5px; }
+.el-dialog__title { font-size: 16.5px; font-weight: 700; }
+.el-drawer__title { font-size: 16px; font-weight: 700; }
+.el-tabs__item { font-size: 15px; height: 42px; line-height: 42px; }
+.el-tabs__item.is-active { font-weight: 700; }
+.el-descriptions__label, .el-descriptions__content { font-size: 14.5px; }
+.el-steps { --el-font-size-base: 14.5px; }
+/* 步骤序号圆点：收紧行高，避免数字压到圆形边框线 */
+.el-step__icon.is-text { width: 30px; height: 30px; }
+.el-step__icon-inner { line-height: 1; }
+.el-empty__description p { font-size: 15px; color: var(--zg-text-sub); }
+.el-progress__text { font-size: 15px !important; }
+.el-message-box__title { font-size: 17px; }
+.el-message-box__content { font-size: 15.5px; }
+.el-tooltip__popper { font-size: 14px; }
+
+/* ---------- 通用卡片 ---------- */
+.zg-card {
+  background: var(--zg-card);
+  border-radius: var(--zg-radius);
+  border: 1px solid var(--zg-border);
+  box-shadow: var(--zg-shadow);
+  padding: 20px 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: box-shadow .24s var(--zg-ease), border-color .24s var(--zg-ease);
+}
+.zg-card + .zg-card { margin-top: 16px; }
+.zg-card > b, .zg-card .head b { font-size: 17px; color: var(--zg-text); font-weight: 700; min-width: 0; }
+.zg-card .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.zg-card .head .sub { font-size: 13.5px; color: var(--zg-text-sub); }
+
+.zg-fill-page, .zg-fill-panels > :is(.el-col, .col-l, .col-r) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.zg-fill-page > *, .zg-fill-panels > :is(.el-col, .col-l, .col-r) > * {
+  flex-shrink: 0;
+}
+.zg-fill-page > .zg-fill-panels,
+.zg-fill-page > :nth-last-child(1 of .zg-card, .el-tabs),
+.zg-fill-panels > :is(.el-col, .col-l, .col-r) > :nth-last-child(1 of .zg-card) {
+  flex-grow: 1;
+  min-height: 0;          /* 让三栏工作区可在 100vh 内自适应，不产生整页双滚动条 */
+}
+
+.zg-page-title {
+  font-size: 27px; font-weight: 800; color: var(--zg-text);
+  margin: 0 0 4px; letter-spacing: .2px; overflow-wrap: anywhere;
+}
+.zg-page-sub { font-size: 14.5px; color: var(--zg-text-sub); margin-bottom: 18px; overflow-wrap: anywhere; }
+
+/* ---------- Hero 问候条（现代 AI 产品：留白 + 主行动）---------- */
+.zg-hero {
+  position: relative; overflow: hidden;
+  border-radius: 20px; padding: 22px 26px; margin-bottom: 18px;
+  background: linear-gradient(115deg, var(--zg-primary) 0%, var(--zg-primary-2) 100%);
+  color: #fff; display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+}
+.zg-hero::after {  /* 科技网格纹理 */
+  content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+.zg-hero .hero-txt { position: relative; z-index: 1; flex: 1 1 320px; min-width: 0; }
+.zg-hero h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: .3px; overflow-wrap: anywhere; }
+.zg-hero p { margin: 6px 0 0; font-size: 14.5px; opacity: .9; max-width: 680px; overflow-wrap: anywhere; }
+.zg-hero .hero-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  font-size: 12.5px; font-weight: 600; padding: 4px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.16); backdrop-filter: blur(4px); max-width: 100%;
+}
+.zg-hero .hero-actions { position: relative; z-index: 1; display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+.zg-hero .hero-actions .el-button { background: #fff; border: none; color: var(--zg-primary); font-weight: 700; }
+.zg-hero .hero-actions .el-button.is-ghost { background: rgba(255,255,255,.14); color:#fff; backdrop-filter: blur(4px); }
+
+/* ---------- 行动卡（图标 + 标题 + 一句话，进入功能主入口）---------- */
+.zg-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.zg-action {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--zg-card); border: 1px solid var(--zg-border); border-radius: var(--zg-radius);
+  padding: 18px 20px; cursor: pointer; text-decoration: none; color: inherit;
+  box-shadow: var(--zg-shadow);
+  transition: transform var(--zg-dur) var(--zg-ease-out), box-shadow var(--zg-dur) var(--zg-ease-out), border-color var(--zg-dur) var(--zg-ease);
+}
+.zg-action:hover { transform: translateY(-2px); box-shadow: var(--zg-shadow-hover); border-color: transparent; }
+.zg-action:active { transform: translateY(0); }
+.zg-action .ai-ico {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--zg-primary-soft); color: var(--zg-primary); font-size: 22px;
+  transition: background-color var(--zg-dur) var(--zg-ease);
+}
+.zg-action .ai-body { min-width: 0; flex: 1; }
+.zg-action .ai-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--zg-text); min-width: 0; }
+.zg-action .ai-title .arrow { margin-left: auto; flex-shrink: 0; color: var(--zg-text-sub); transition: transform var(--zg-dur) var(--zg-ease); }
+.zg-action:hover .ai-title .arrow { transform: translateX(3px); color: var(--zg-primary); }
+.zg-action .ai-desc {
+  margin-top: 4px; font-size: 13px; color: var(--zg-text-sub); line-height: 1.5;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- 迷你指标条（替代满屏大数字卡，横向紧凑）---------- */
+.zg-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; }
+.zg-metric {
+  background: var(--zg-card); border: 1px solid var(--zg-border); border-radius: 14px;
+  padding: 13px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--zg-shadow);
+  min-width: 0; transition: box-shadow var(--zg-dur) var(--zg-ease), transform var(--zg-dur) var(--zg-ease-out);
+}
+.zg-metric > div { min-width: 0; flex: 1; }
+.zg-metric .mi {
+  width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 19px;
+  background: var(--zg-primary-soft); color: var(--zg-primary);
+}
+.zg-metric .mn { font-size: 22px; font-weight: 800; line-height: 1.1; color: var(--zg-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zg-metric .ml { font-size: 12.5px; color: var(--zg-text-sub); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Chip 标签（缓存指标等次要信息）---------- */
+.zg-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.zg-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+  background: var(--zg-card); border: 1px solid var(--zg-border); font-size: 13.5px; color: var(--zg-text-sub);
+}
+.zg-chip b { color: var(--zg-primary); font-weight: 700; font-size: 14px; }
+.zg-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--zg-primary-2); }
+
+/* ---------- 状态点：统一 Badge / 状态指示（配合 el-tag 使用）---------- */
+.zg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--zg-primary-2); flex: none; }
+.zg-dot.ok { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.16); }
+.zg-dot.warn { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.16); }
+.zg-dot.err { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.14); }
+.zg-dot.mute { background: #cbd5e1; box-shadow: none; }
+
+/* ---------- 统计卡片行（保留兼容 admin 控制台等旧页）---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.stat-card {
+  background: linear-gradient(145deg, var(--zg-primary), var(--zg-primary-2));
+  color: #fff; border-radius: 14px; padding: 20px 22px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(15,23,42,.18); }
+.stat-card.alt { background: linear-gradient(145deg, #0f5f8a, #1898c8); }
+.stat-card.warn { background: linear-gradient(145deg, #8a3d1e, #c86418); }
+.stat-card.ok { background: linear-gradient(145deg, #14603f, #1f9d63); }
+.stat-card .num { font-size: 34px; font-weight: 800; line-height: 1.25; }
+.stat-card .label { font-size: 15px; opacity: 0.92; margin-top: 4px; }
+
+/* ---------- 原创矢量图标 ZgIcon：随字号与主题色，行内基线对齐 ---------- */
+.zi { display: inline-block; vertical-align: -0.16em; flex: none; }
+/* 步骤序号徽标 */
+.stepno {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 7px; margin-right: 7px;
+  background: linear-gradient(145deg, var(--zg-primary-2), var(--zg-primary));
+  color: #fff; font-size: 13.5px; font-weight: 800; line-height: 1; vertical-align: -4px;
+}
+
+/* KaTeX 公式块：长公式横向滚动，绝不撑破卡片 / 弹窗 */
+.katex-block {
+  background: #f4f6fc; border-left: 4px solid var(--zg-primary-2);
+  padding: 12px 16px; border-radius: 8px; margin: 10px 0;
+  overflow-x: auto; overflow-y: hidden; max-width: 100%;
+  font-size: 17px; -webkit-overflow-scrolling: touch;
+}
+.katex-block .katex-display { margin: .35em 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.katex-block .katex { max-width: 100%; }
+.el-dialog .katex-block, .el-drawer .katex-block { max-width: 100%; }
+
+/* ---------- 骨架屏：统一圆角与呼吸节奏 ---------- */
+.el-skeleton__item { border-radius: 8px; }
+.zg-skeleton { padding: 6px 2px; }
+.zg-skeleton .el-skeleton__p { height: 14px; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Element 细节 */
+.el-menu { border-right: none !important; }
+.el-table th.el-table__cell { background: #f4f6fb !important; color: var(--zg-text); font-size: 13.5px; font-weight: 700; }
+.el-table__row { transition: background .15s; }
+.el-upload__tip, .el-upload-dragger .el-upload__text { font-size: 14.5px; }
+.el-upload-dragger { padding: 36px 30px; border-radius: 14px; }
+.el-dialog, .el-drawer { border-radius: 16px; }
+.el-collapse-item__header { font-size: 15px; font-weight: 600; height: 48px; }
+.el-collapse-item__wrap { font-size: 14.5px; }
+.el-breadcrumb { font-size: 14px; }
+.el-step__title { font-size: 14.5px; }
+
+/* ---------- 窄屏（平板 / 小笔记本）：排版与卡片同步收敛 ---------- */
+@media (max-width: 992px) {
+  .zg-page-title { font-size: 22px; }
+  .zg-page-sub { font-size: 13.5px; margin-bottom: 14px; }
+  .zg-card { padding: 16px 16px; border-radius: 14px; }
+  .zg-hero { padding: 18px 18px; margin-bottom: 14px; border-radius: 16px; }
+  .zg-hero h1 { font-size: 20px; }
+  .zg-hero .hero-actions .el-button { height: 40px; font-size: 14px; }
+  .zg-metrics { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .zg-metric { padding: 11px 13px; }
+  .zg-metric .mn { font-size: 20px; }
+  .zg-actions { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .el-dialog { max-width: calc(100vw - 24px); }
+  /* 工作台多栏在窄屏自动纵向堆叠，避免横向溢出 */
+  .zg-fill-page .el-row > .el-col { max-width: 100%; flex: 0 0 100%; }
+}
+@media (max-width: 640px) {
+  .zg-page-title { font-size: 20px; }
+  .zg-hero .hero-actions { width: 100%; }
+  .zg-hero .hero-actions .el-button { flex: 1; min-width: 0; }
+  .zg-metrics { grid-template-columns: 1fr 1fr; }
+  .zg-metric .mn { font-size: 19px; }
+}
+
+/* ---------- 动效降级：偏好减少运动时关闭位移/循环动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zg-action:hover, .zg-metric:hover { transform: none; }
+}
